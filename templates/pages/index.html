@@ -1,0 +1,50 @@
+{% load static  %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess the Number Game</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}"/>
+</head>
+<body>
+  <div class="game">
+    <h1>🎲 Guess the Number (1 - 100)</h1>
+    <p>Enter your guess:</p>
+    <input type="number" id="guess" min="1" max="100">
+    <button onclick="checkGuess()">Guess</button>
+    <p class="message" id="message"></p>
+    <p>Attempts: <span id="attempts">0</span></p>
+    <button onclick="restartGame()">Restart</button>
+  </div>
+
+  <script>
+    let secretNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    function checkGuess() {
+      const guess = parseInt(document.getElementById("guess").value);
+      attempts++;
+      document.getElementById("attempts").textContent = attempts;
+
+      if (guess === secretNumber) {
+        document.getElementById("message").textContent = "🎉 Correct! The number was " + secretNumber;
+        document.getElementById("message").style.color = "green";
+      } else if (guess > secretNumber) {
+        document.getElementById("message").textContent = "Too high! Try again.";
+        document.getElementById("message").style.color = "red";
+      } else if (guess < secretNumber) {
+        document.getElementById("message").textContent = "Too low! Try again.";
+        document.getElementById("message").style.color = "red";
+      }
+    }
+
+    function restartGame() {
+      secretNumber = Math.floor(Math.random() * 100) + 1;
+      attempts = 0;
+      document.getElementById("attempts").textContent = attempts;
+      document.getElementById("message").textContent = "";
+      document.getElementById("guess").value = "";
+    }
+  </script>
+</body>
+</html>
